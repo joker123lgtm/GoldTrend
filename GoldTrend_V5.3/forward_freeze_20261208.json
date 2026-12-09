@@ -1,0 +1,33 @@
+{
+  "protocol_id": "GoldTrend_V5.3_A_C_shadow_20261208",
+  "freeze_through": "2026-12-08",
+  "first_observation": "first observed trading session after the freeze, 2026-12-09 or later",
+  "strategies": {
+    "A_V5_0": "V5_0_ensemble",
+    "C_V50_voltarget_12": "V50_voltarget_12"
+  },
+  "primary_comparison": "C versus A, chosen as the original benchmark and original 12% daily strategy",
+  "starting_cash_per_account": 100000,
+  "buy_gap_buffer": 0.011364520530181109,
+  "buffer_training_end": "2021-12-31",
+  "execution": "same lagged ADV, previous-close sizing and cash-reserved buy limits in both accounts; open is a proxy",
+  "frozen_bar_digest": "49d48b785de0575c4cb8dff53aa9121a0e1a585def0e80c4b116b2f8b267fb3a",
+  "data_file_sha256_at_freeze": "779567cba30dd4063d49a68262e10cf67b47b974c3f47dca76a53aaa5ede1124",
+  "local_code": {
+    "forward_shadow.py": "7a27f5d3ad01e1df5b4a2474192df811c4f08b478e04905b4fc29176d4c67ab9",
+    "buy_budget_walkforward.py": "1c764ecfca165f1d7450d4509b676dee1cc6cc8862c83e22fcf7823d125a9ad1",
+    "preopen_risk_walkforward.py": "2493fed84317b9d3de7b066cebaee9f5209854a49815b0dac464a0b6dbb928a6",
+    "weekly_vol_walkforward.py": "a4d471062ec1878565a8549e1185e5525234bda7c2a206351cd9b2c9a2a1072e",
+    "equal_exposure.py": "255df233f77cb2743f0ca2a7652f1af7d804c8a9805b47ea9b3319a7767acb4a"
+  },
+  "reference_code": {
+    "research_v52.py": "823f464c6993c6d78cef953a0556c696120a437c2d6c32d5df2dfd83b228381f",
+    "research_v52_strategy_lab.py": "fea35b1b94486603265b68cdd3357d09f4e84d2610cbb42256ee2c6c5940f7ec"
+  },
+  "review": {
+    "after_63_sessions": "operational check: missing plans, cash constraints, fills and slippage assumptions; no signal ranking",
+    "after_252_sessions": "planned primary review: higher net Sharpe and CAGR plus no deeper drawdown, and separately assess execution",
+    "not_a_promotion_trigger": "one year may still be too short; independent live-like quote/fill evidence also needed",
+    "freeze_rule": "no changes to this protocol or prior records, and no promotion based on interim performance"
+  }
+}

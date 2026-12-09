@@ -1,0 +1,14 @@
+# The research files and forward inputs can be referenced by byte-level SHA-256.
+GoldTrend_V5.3/** -text
+
+# New repository tooling and its setup files use consistent line endings.
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/.editorconfig text eol=lf
+/README.md text eol=lf
+/requirements.txt text eol=lf
+/scripts/** text eol=lf
+
+
+# Frozen V5.2 references are verified by byte-level SHA-256.
+/references/** -text

@@ -1,0 +1,14 @@
+{
+  "id": "V53-ARXIV-02",
+  "nasdaq_weights_pct": [40, 60, 80],
+  "risk_lookback": 60,
+  "risk_target": 0.15,
+  "momentum_lookbacks": [126, 252],
+  "candidates": ["DOWNSIDE", "DUAL", "DUAL_DOWNSIDE"],
+  "rule": "Preserve 50% Nasdaq base and the 15% target on the timed half. Replace standard deviation with sqrt(2*252*mean(min(return, 0)^2)), use half-year and one-year equal directional votes, and combine both changes. Take the weekly snapshot using the last completed week. Risk levels and horizons are fixed before verification.",
+  "selection": "At each weight and fold select higher net training CAGR only among candidates with training CAGR and Sharpe at least as high as LEGACY and drawdown no deeper. Fall back to LEGACY if the intersection is empty. All published fixed candidates and the selected policy are historical comparisons.",
+  "baselines": ["HOLD", "LEGACY", "FIXED_EXPOSURE"],
+  "fixed_exposure_control": "Maintain the 252-session binary gate and 50% base. Train a constant for the timed half equal to sum(LEGACY - 0.5) / (0.5 * sum(gate)), matching mean training target weight. Freeze the coefficient before evaluation; realized exposure can differ.",
+  "validation": "Inherit earlier fold dates and four execution scenarios. Also replay fixed variants once from 2018 through 2023 without resetting capital. Chronological windows are already inspected and must not be represented as a fresh blind test. Keep 2024+ and existing forward configurations outside the experiment.",
+  "research_sources": ["https://arxiv.org/abs/2611.32638", "https://arxiv.org/abs/1404.3274", "https://arxiv.org/abs/2505.06383", "https://arxiv.org/abs/2608.23808"]
+}

@@ -1,0 +1,58 @@
+{
+  "window": "2022-01-04 to 2023-12-29",
+  "weights": {
+    "cagr": 0.5,
+    "drawdown": 0.3,
+    "sharpe": 0.2
+  },
+  "formula": "100 * (ascending average rank - 1) / 92 for each metric; weighted sum",
+  "tie_break": "higher CAGR, then shallower drawdown, then higher Sharpe, then earlier source row",
+  "workbook_sha256": "2fad2ad7dec89f305f76300cbfce5c66598845c536bf6d24701ab1b3d7ebde1c",
+  "selected": [
+    {
+      "rank": 1,
+      "name": "黄金单组 15/60 + 周更波动",
+      "assets": "518880",
+      "cagr": 0.15308691642745598,
+      "sharpe": 1.5180133234383206,
+      "drawdown": -0.060524399308591215,
+      "source": "V5.3/runs/trend_vote_ablation_20261208/metrics_by_fold.csv",
+      "key": "strategy=MA15_60",
+      "workbook_row": 14,
+      "cagr_points": 98.91304347826087,
+      "drawdown_points": 95.65217391304348,
+      "sharpe_points": 100.0,
+      "score": 98.152173913
+    },
+    {
+      "rank": 2,
+      "name": "黄金双均线 15/60",
+      "assets": "518880",
+      "cagr": 0.15564061971224397,
+      "sharpe": 1.4869532499377902,
+      "drawdown": -0.065129973898854,
+      "source": "V5.2/results_v52/strategy_metrics.csv",
+      "key": "strategy=MA15_60",
+      "workbook_row": 15,
+      "cagr_points": 100.0,
+      "drawdown_points": 90.21739130434783,
+      "sharpe_points": 98.91304347826087,
+      "score": 96.847826087
+    },
+    {
+      "rank": 3,
+      "name": "黄金双均线 20/60 + 15% 波控",
+      "assets": "518880",
+      "cagr": 0.14176800375602627,
+      "sharpe": 1.3813280404234376,
+      "drawdown": -0.06480690200558936,
+      "source": "V5.2/results_v52/strategy_metrics.csv",
+      "key": "strategy=MA20_60_vol15",
+      "workbook_row": 17,
+      "cagr_points": 96.73913043478261,
+      "drawdown_points": 93.47826086956522,
+      "sharpe_points": 96.73913043478261,
+      "score": 95.7608695652
+    }
+  ]
+}

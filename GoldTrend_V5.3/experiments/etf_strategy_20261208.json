@@ -1,0 +1,23 @@
+{
+  "id": "V53-ETF-01",
+  "train_start": "2015-01-01",
+  "folds": {
+    "2018-2019": ["2018-01-01", "2020-01-01"],
+    "2020-2021": ["2020-01-01", "2022-01-01"],
+    "2022-2023": ["2022-01-01", "2024-01-01"]
+  },
+  "candidates": {
+    "518880": ["G", "A", "CORE50_G"],
+    "159934": ["G", "A", "CORE50_G", "G_LOCAL"],
+    "510300": ["SMA200", "SMA20", "CORE50_SMA200"],
+    "513100": ["MOM252", "CORE50_MOM252", "CORE50_MOM252_VOL15"]
+  },
+  "benchmark": "HOLD: first feasible purchase then hold without reinvesting cash distributions.",
+  "selection": "Per ETF, per expanding fold and sleeve capital, use base-model training only. Among active candidates with positive annualized growth and drawdown no deeper than HOLD, freeze the highest net Sharpe. Ties preserve registration order. If none qualify, keep the first registered candidate. Publish HOLD, all fixed active candidates and the frozen selected series. HOLD remains an explicit separate benchmark.",
+  "gold_signals": "A and G use frozen 518880 closes and audited V5.2 five votes. A is V5.0. G sizes with a 12% target and the previous completed week volatility. Identical signals drive both gold funds. G_LOCAL uses 159934 event-adjusted closes. CORE50_G target is 50% plus half of G.",
+  "equity_signals": "SMA20 and SMA200 compare the event-adjusted close with respective trailing simple averages. MOM252 holds on a positive 252-session return. CORE50 adds half the capital as a standing target. VOL15 caps the timed half by the minimum of 1 and 15% / weekly-snapshotted 60-session realized annualized volatility.",
+  "portfolio": "100k 518880 G versus 80k 518880 G and a separate 20k account in either 510300 or 513100. For each satellite publish HOLD, the fixed long trend and the train-selected rule. No transfer or rebalance across sleeves within a fold. Retrain satellite on a matching 20k account.",
+  "controls": "Reuse existing 100-share buys, 5-point rebalancing band, prior 20-session ADV participation of 1%, minimum commission and pre-open cash reservation. Calibrate q95 overnight price buffer by ETF solely before each fold. Use the same four cost and timing scenarios. Price limits and first trades are proxies. No NAV, index or FX signal.",
+  "corporate_actions": "Use issuer ratios for share conversion and record/ex/payment for dividends. Maintain executable raw bars and causal total-return signal closes. On the first split-adjusted bar, mark the shares and wait one session before new orders. Explicitly carry the known 513100 suspension without a fill. Credit cash dividends after the payment-day proxy open. Adjust ADV for comparable units across conversions.",
+  "inference": "Report three 2018-2023 retrospective out-of-training evaluations. Reset each fold; chain daily returns for aggregate growth and use the worst fold drawdown for headline risk. 2024+ stays outside primary selection and scoring. Paired 20-session block intervals are conditional and do not account for historic strategy search. No promotion or change to the frozen forward comparison."
+}

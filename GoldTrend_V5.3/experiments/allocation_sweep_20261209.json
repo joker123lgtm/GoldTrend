@@ -1,0 +1,17 @@
+{
+  "id": "V53-ALLOC-01",
+  "training_start": "2015-01-01",
+  "folds": {
+    "2018-2019": ["2018-01-01", "2020-01-01"],
+    "2020-2021": ["2020-01-01", "2022-01-01"],
+    "2022-2023": ["2022-01-01", "2024-01-01"]
+  },
+  "nasdaq_weight_grid": [0, 20, 40, 60, 80, 100],
+  "nasdaq_rules": ["HOLD", "CORE50_MOM252_VOL15"],
+  "diversification_controls": ["G40_CSI20_NAS40", "CORE50_G40_NAS60"],
+  "annual_rebalance_controls_nasdaq_weights": [60, 80],
+  "training_drawdown_limits_pct": [15, 20, 25],
+  "selection": "Among the fixed G plus Nasdaq grid, maximize base training net CAGR, using the scenario-independent training maximum drawdown threshold for each risk ladder. Fallback to the minimum drawdown if no rule qualifies. Publish the no-drawdown-limit case. Evaluate every rule and report the validation risk breaches. Do not use validation results to retune these policies.",
+  "execution": "Initial funded independent sleeves, no capital transfer, preserve old V53-ETF-01 80/20 and add a staged Nasdaq 100% target for fair high-weight comparison. Cost, volume, lag and order restrictions reuse V53-ETF-01. The annual comparison is passive gold and passive Nasdaq under a shared cash account, with an identical five-session initial build in both arms; the annual arm repeats the order window at the start of each year. Only cash available before the order can fund buys.",
+  "scope": "Long-only and no leverage. All fractions are share of total portfolio capital at start or annual target during rebalance. 2024+ excluded. 20% CAGR is a research objective and historical comparisons are retrospective. Separate data and files from prior results."
+}

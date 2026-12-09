@@ -1,0 +1,23 @@
+{
+  "2018-2019": {
+    "k": 1.0,
+    "G_train_exposure": 0.4512158536276055,
+    "mean_train_exposure": 0.45329152334121153,
+    "absolute_gap": 0.00207566971360601,
+    "last_training_date": "2017-12-29"
+  },
+  "2020-2021": {
+    "k": 1.0,
+    "G_train_exposure": 0.4972606547307686,
+    "mean_train_exposure": 0.4979758932459252,
+    "absolute_gap": 0.0007152385151566465,
+    "last_training_date": "2019-12-31"
+  },
+  "2022-2023": {
+    "k": 0.99,
+    "G_train_exposure": 0.4598826843495821,
+    "mean_train_exposure": 0.45825991200164,
+    "absolute_gap": 0.0016227723479421141,
+    "last_training_date": "2021-12-31"
+  }
+}

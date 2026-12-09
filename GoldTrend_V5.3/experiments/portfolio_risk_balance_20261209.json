@@ -1,0 +1,13 @@
+{
+  "id": "V53-RISK-03",
+  "inherited_allocation_study": "V53-ALLOC-01",
+  "nasdaq_weights_pct": [40, 60, 80],
+  "lookback": 60,
+  "training_quantile": 0.75,
+  "rules": ["HOLD", "LEGACY", "PORTFOLIO_CAP", "NASDAQ_CAP", "PORTFOLIO_FIXED", "NASDAQ_FIXED"],
+  "hypothesis": "Rolling covariance may identify periods in which the combined gold and Nasdaq portfolio needs lower exposure than the individual rules imply.",
+  "risk_signal": "Use covariance of the last 60 mainland sessions from event-adjusted ETF closes, snapshotted to the previous completed week. Multiply the weekly covariance by the fixed initial capital fractions and the current sleeve signals, using the marked suspended session only for valuation. Fit the 75th percentile of training forecast volatility by allocation. The cap is min(1, fitted limit / forecast volatility). PORTFOLIO_CAP scales both sleeves, NASDAQ_CAP scales only Nasdaq. The two fixed controls use per-sleeve constants matching average target exposure in training; realized exposure can differ.",
+  "comprehensive_selection": "For each expanding fold calculate base and joint stress on training only. Across all registered weights and rules, rank the worse of the two cases separately for net CAGR, Sharpe and drawdown. Equal-weight the three ranks. Break ties by drawdown, then CAGR, then deterministic input order. Freeze the winner before the historical validation fold. Report Pareto frontiers for the individual historical cases and the worst across base and joint stress. No in-validation update.",
+  "execution": "Reuse independently funded cash sleeves, the existing lot, fee, ADV, price and execution delay models, asset-specific suspensions and share conversions. No leverage, no inter-sleeve transfers, no fresh scoring on 2024+. Continuous fixed-policy replay freezes the first training calibration for the full six-year period.",
+  "method_sources": ["https://arxiv.org/abs/1403.1889", "https://arxiv.org/abs/2212.07288", "https://arxiv.org/abs/2505.06383"]
+}

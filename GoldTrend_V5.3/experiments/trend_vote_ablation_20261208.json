@@ -1,0 +1,28 @@
+{
+  "id": "V53-PAPER-01",
+  "hypothesis": "Removing overlapping votes while retaining short, medium and long horizons can preserve net risk-adjusted returns and reduce trading cost.",
+  "benchmark": "G: the original five equal votes, with the frozen 12% weekly volatility overlay",
+  "candidate": {
+    "retained_pairs": [[15, 60], [30, 120], [50, 200]],
+    "choice_rule": "Preserve the two endpoint horizons and the middle horizon in the five-pair list. Choose no deletion using observed returns or correlations.",
+    "direct": "Equal-weight the three votes and apply the same volatility overlay.",
+    "exposure_control": "For the same three votes, train one scalar from 0.80 to 1.20 in 0.01 steps to minimize absolute mean realized exposure gap to G. Freeze at fold start. Ties prefer closest to one, then lower scale."
+  },
+  "primary": "Compare the exposure-controlled candidate with G at base cost. Check net Sharpe, return, worst drawdown and total cost. A one percentage point exposure tolerance gives an approximate matched comparison.",
+  "secondary": "Publish the direct simplification, all five individual members, signal agreement, strategy P&L correlation and cost/delay comparisons. Member rankings are diagnostic and must not select a new candidate.",
+  "scopes": {
+    "expanding_train_starts": "2015-01-01",
+    "evaluations": ["2018-2019", "2020-2021", "2022-2023"],
+    "cutoff": "2023-12-31",
+    "execution": "Historical q95 reserve pre-open model and identical friction within each scenario.",
+    "inference": "Identical paired 20-session blocks, 4000 resamples; conditional historical intervals."
+  },
+  "inclusion": "One structural change, evaluated directly and after exposure matching. Report all outcomes and no selection on the inspected 2024+ interval.",
+  "references": [
+    "https://arxiv.org/html/2607.19497v1",
+    "https://arxiv.org/html/1907.00212v1",
+    "https://arxiv.org/html/1410.8409v1",
+    "https://arxiv.org/abs/1504.06397",
+    "https://arxiv.org/html/2608.27734v1"
+  ]
+}

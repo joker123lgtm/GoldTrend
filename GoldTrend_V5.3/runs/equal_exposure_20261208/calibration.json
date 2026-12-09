@@ -1,0 +1,21 @@
+{
+  "last_input_date": "2021-12-31",
+  "rule": "Grid 0.00 to 1.00, step 0.01. Minimize absolute train exposure gap to C; ties take larger k.",
+  "basis": "Mean daily realized close exposure with identical base execution.",
+  "frozen": {
+    "B_V5_0_fixed_scale": {
+      "strategy": "B_V5_0_fixed_scale",
+      "k": 0.98,
+      "train_exposure": 0.46089348438546396,
+      "target_train_exposure": 0.45988728822781066,
+      "absolute_gap": 0.001006196157653294
+    },
+    "E_votes_fixed_scale": {
+      "strategy": "E_votes_fixed_scale",
+      "k": 0.9,
+      "train_exposure": 0.45858229005041207,
+      "target_train_exposure": 0.45988728822781066,
+      "absolute_gap": 0.0013049981773985975
+    }
+  }
+}
