@@ -23,6 +23,9 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    scores = sub.add_parser("score-v2", help="Score 106 continuous ledgers from local data")
+    scores.add_argument("--data", type=Path, required=True)
+    scores.add_argument("--out", type=Path, required=True)
     rank = sub.add_parser("rank")
     rank.add_argument("--workbook", type=Path, required=True)
     rank.add_argument("--out", type=Path, default=SELECTION)
@@ -49,7 +52,10 @@ def main():
         subparser.add_argument("--root", type=Path, default=PAPER)
     args = parser.parse_args()
     now = datetime.now(ranked_shadow.CN)
-    if args.action == "rank":
+    if args.action == "score-v2":
+        from modules.research.v54 import rating
+        rating.run(args.data, args.out)
+    elif args.action == "rank":
         weighted_index.score(args.workbook, args.out)
     elif args.action == "replay":
         verify_selection.replay(args.selection, args.research.resolve(), BUFFERS, args.out)

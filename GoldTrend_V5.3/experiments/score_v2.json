@@ -1,0 +1,26 @@
+{
+  "id": "GoldTrend-score-v2",
+  "population": "93 archived rules and 13 V5.4 research controls, all 106 scored together",
+  "capital": 100000, "annual_sessions": 252, "start": "2018-01-02", "end": "2026-12-11",
+  "train_end_exclusive": "2018-01-01",
+  "point_scale": [0, 40, 60, 80, 100],
+  "metrics": {
+    "cagr":          {"weight": 0.25, "knots": [0, 0.10, 0.15, 0.20, 0.25]},
+    "drawdown":      {"weight": 0.20, "knots": [-0.35, -0.20, -0.16, -0.12, -0.08]},
+    "sharpe":        {"weight": 0.15, "knots": [0, 0.8, 1.2, 1.6, 2.0]},
+    "recovery_days": {"weight": 0.10, "knots": [730, 365, 180, 90, 30]},
+    "win_12m":       {"weight": 0.10, "knots": [0.40, 0.65, 0.75, 0.85, 0.95]},
+    "cvar95":        {"weight": 0.10, "knots": [0.05, 0.03, 0.02, 0.015, 0.01]},
+    "stress_drop":   {"weight": 0.10, "knots": [0.08, 0.04, 0.02, 0.01, 0.005]}
+  },
+  "blend": {"absolute": 0.70, "relative": 0.30},
+  "time_weights": {"full_score": 0.40, "rolling_mean": 0.35, "rolling_q25": 0.25},
+  "rolling_years": 3,
+  "timing": "Every eligible exchange close. Look back three calendar years to the last close on or before the anniversary. No account resets. The opening capital is valued at the session before the first trade.",
+  "measurement": "Calendar days to regain prior peak or sample end. Trailing 12 calendar months ending each eligible session within each sample. CVaR is mean loss in worst ceil(5% of N) days. Stress drop is base minus joint stress CAGR. Only base enters the other six metrics.",
+  "grades": {"S": 90, "A": 80, "B": 70, "C": 60, "D": 0},
+  "risk": {"drawdown_limit": 0.25, "annual_loss_review": 0.20, "stress_floor": 0, "history_years": 3},
+  "abs_correlation_limit": 0.95,
+  "selection": "Only risk-pass rows considered for correlation screening. Greedy in score order, break equal scores by strategy id. No automatic account change.",
+  "legacy": {"cagr": 0.50, "drawdown": 0.30, "sharpe": 0.20}
+}
