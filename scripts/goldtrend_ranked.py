@@ -11,8 +11,7 @@ PROJECT = ROOT / "GoldTrend_V5.3"
 SELECTION = PROJECT / "modules/strategy_tables/rankings/weighted_20261209"
 PAPER = PROJECT / "forward/ranked_paper_20261209"
 BUFFERS = PROJECT / "runs/buy_budget_walkforward_20261208/frozen_gap_buffer.json"
-BUNDLED_REFERENCE = ROOT / "references/v52"
-REFERENCE = BUNDLED_REFERENCE if BUNDLED_REFERENCE.is_dir() else Path("D:/AI/量化/GoldTrend_V5.2_Research")
+REFERENCE = ROOT / "references/v52"
 
 
 def main():

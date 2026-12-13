@@ -11,8 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "GoldTrend_V5.3"
 ARCHIVE = PROJECT / "knowledge/20261208-cross-asset"
-BUNDLED_REFERENCE = ROOT / "references/v52"
-REFERENCE = BUNDLED_REFERENCE if BUNDLED_REFERENCE.is_dir() else Path("D:/AI/量化/GoldTrend_V5.2_Research")
+REFERENCE = ROOT / "references/v52"
 LEGACY = ROOT / "references/legacy"
 RUNS = PROJECT / "runs"
 PAPER = PROJECT / "forward/risk_paper_20261209"
@@ -71,6 +70,8 @@ def doctor(research, archive):
                       research / "research_v52_strategy_lab.py", *archive_inputs(archive)])
     print(f"Python {sys.version.split()[0]}", flush=True)
     for requirement in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines():
+        if not requirement.strip() or requirement.lstrip().startswith("#"):
+            continue
         name, expected = requirement.split("==")
         try:
             installed = version(name)
