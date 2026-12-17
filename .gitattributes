@@ -9,6 +9,9 @@ GoldTrend_V5.3/** -text
 /requirements.txt text eol=lf
 /scripts/** text eol=lf
 
+# Verify registered V7.0 protocols by SHA-256 on Windows and Unix.
+/docs/v70/*.md text eol=lf
+
 
 # Frozen V5.2 references are verified by byte-level SHA-256.
 /references/** -text
