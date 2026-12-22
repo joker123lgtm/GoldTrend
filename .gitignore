@@ -43,6 +43,8 @@ Thumbs.db
 /GoldTrend_V5.3/knowledge/*/quality/*_differences.csv
 
 # Mutable paper-account state and journal files
+/GoldTrend_PaperPair/data/
+/GoldTrend_PaperPair/installation.json
 /GoldTrend_V5.3/forward/plan_*.json
 /GoldTrend_V5.3/forward/risk_paper_*/genesis.json
 /GoldTrend_V5.3/forward/risk_paper_*/sessions/

@@ -1,0 +1,7 @@
+{
+ "timing":"Secondary exploratory alternative after seeing the V6.4A result and inspecting core cash history. Never combined with A. Parameters fixed before B replay. No winner selection or deployment.",
+ "asset":"511360", "lots":1, "lot_size":100, "warmup":63,
+ "rule":"Idle cash, one lot total (100 units) for the original 100k account. At first scheduled open of a month after 63 completed sessions in the fund, buy only if core pre-open requests fully funded and 15% of previous NAV stays in cash after +10% price reserve plus costs. Risk check every session. If after reserving core buys cash falls below 5% of prior NAV, submit full exit and retry if blocked. Hysteresis to avoid churning. No same-open funding by sale receipts. Holdings marked at the end. Do not change main signals or sizes. Include every skipped or displaced trade. Check 4 original scenarios. Supplementary cash counterfactual at 1% and 2% annual simple rate on invested principal only.",
+ "entry_buffer":0.15,"exit_buffer":0.05,
+ "evidence":"Use matched full baseline and common post-launch window, stress, shorter drawdown, volatility, zero cuts, incremental net gains, paired calendar blocks. No unseen data."
+}
